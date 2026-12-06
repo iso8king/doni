@@ -1,3 +1,12 @@
+# Stage 1: build aset frontend (Vite) — tanpa perlu Node di host
+FROM node:22-alpine AS assets
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts
+COPY vite.config.js ./
+COPY resources ./resources
+RUN npm run build
+
 FROM php:8.4-cli-alpine
 
 # Ekstensi PHP yang dibutuhkan Laravel (MySQL + SQLite)
@@ -18,6 +27,9 @@ RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-in
 
 # Salin source code
 COPY . .
+
+# Ambil hasil build aset frontend dari stage Node
+COPY --from=assets /app/public/build ./public/build
 
 RUN composer dump-autoload --optimize \
     && php artisan package:discover --ansi || true \
