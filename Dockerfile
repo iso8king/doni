@@ -1,11 +1,11 @@
 FROM php:8.4-cli-alpine
 
-# Ekstensi PHP yang dibutuhkan Laravel
-RUN apk add --no-cache libpng-dev libjpeg-turbo-dev freetype-dev libzip-dev icu-dev oniguruma-dev sqlite-dev \
+# Ekstensi PHP yang dibutuhkan Laravel (MySQL + SQLite)
+RUN apk add --no-cache libpng-dev libjpeg-turbo-dev freetype-dev libzip-dev icu-dev oniguruma-dev sqlite-dev mysql-dev \
     && docker-php-ext-configure gd --with-jpeg --with-freetype \
-    && docker-php-ext-install -j$(nproc) gd zip bcmath mbstring pdo_sqlite intl \
+    && docker-php-ext-install -j$(nproc) gd zip bcmath mbstring pdo_sqlite pdo_mysql intl \
     && apk del libpng-dev libjpeg-turbo-dev freetype-dev libzip-dev icu-dev oniguruma-dev \
-    && apk add --no-cache libpng libjpeg-turbo freetype libzip icu-libs oniguruma sqlite-libs
+    && apk add --no-cache libpng libjpeg-turbo freetype libzip icu-libs oniguruma sqlite-libs mariadb-connector-c
 
 # Composer dari image resmi
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer

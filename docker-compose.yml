@@ -3,15 +3,23 @@ services:
     build: .
     container_name: webhotel-laravel
     restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
     ports:
       - "7794:7794"
     env_file:
       - .env
     volumes:
-      - db-data:/var/www/html/database
       - storage-data:/var/www/html/storage
     environment:
       - APP_URL=http://103.155.224.225:7794
+      - DB_CONNECTION=mysql
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_DATABASE=hotel_db
+      - DB_USERNAME=hotel
+      - DB_PASSWORD=hotel_secret_2026
     healthcheck:
       test: ["CMD-SHELL", "php -r 'exit(@file_get_contents(\"http://127.0.0.1:7794\") === false ? 1 : 0);'"]
       interval: 30s
@@ -19,6 +27,24 @@ services:
       retries: 3
       start_period: 30s
 
+  mysql:
+    image: mysql:8.4
+    container_name: webhotel-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: hotel_db
+      MYSQL_USER: hotel
+      MYSQL_PASSWORD: hotel_secret_2026
+      MYSQL_ROOT_PASSWORD: root_secret_2026
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-proot_secret_2026"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
 volumes:
-  db-data:
+  mysql-data:
   storage-data:
