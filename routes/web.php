@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Route;
 
 // ===== Publik (boleh dibuka tanpa login) =====
 Route::get('/', function () {
-    if (auth()->check() && auth()->user()->role !== 'tamu') {
+    if (auth()->check() && in_array(auth()->user()->role, ['admin', 'resepsionis'])) {
         return redirect('/dashboard');
     }
 

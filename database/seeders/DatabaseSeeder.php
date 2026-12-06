@@ -27,6 +27,13 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Resepsionis', 'password' => 'password123', 'role' => 'resepsionis']
         );
 
+        // Perbaiki user lama yang role-nya salah (dibuat sebelum bug fillable diperbaiki)
+        User::where('email', 'admin@hotel.test')->update(['role' => 'admin']);
+        User::where('email', 'resepsionis@hotel.test')->update(['role' => 'resepsionis']);
+
+        // Normalisasi role guest: 'pelanggan' (default lama) -> 'tamu'
+        User::where('role', 'pelanggan')->update(['role' => 'tamu']);
+
         // Contoh data kamar awal
         $kamars = [
             ['nomor_kamar' => '101', 'tipe_kamar' => 'Standard', 'harga' => 250000, 'status' => 'tersedia', 'deskripsi' => 'Kamar standar nyaman', 'fasilitas' => 'AC, TV, WiFi'],
