@@ -10,7 +10,8 @@ class KamarController extends Controller
 {
     public function index()
     {
-        $kamars = DB::select('CALL tampil_kamar()');
+        // Stored procedure MySQL tidak didukung SQLite, gunakan query biasa
+        $kamars = DB::table('kamar')->orderBy('nomor_kamar')->get();
 
         return view('kamar.index', compact('kamars'));
     }
