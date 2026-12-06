@@ -1,0 +1,9 @@
+ALTER TABLE users ADD role VARCHAR(10) NOT NULL DEFAULT 'tamu';
+
+ALTER TABLE pelanggan
+    ADD user_id BIGINT UNSIGNED NULL UNIQUE,
+    ADD FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL;
+
+ALTER TABLE reservasi
+    ADD total DECIMAL(14,2) NULL,
+    ADD status VARCHAR(10) NOT NULL DEFAULT 'aktif';
