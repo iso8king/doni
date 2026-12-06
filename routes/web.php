@@ -16,7 +16,8 @@ Route::get('/', function () {
         return redirect('/dashboard');
     }
 
-    $kamars = collect(DB::select('CALL tampil_kamar()'));
+    // Stored procedure MySQL tidak didukung SQLite, gunakan query biasa
+    $kamars = collect(DB::table('kamar')->orderBy('nomor_kamar')->get());
     $checkin = request('checkin');
     $checkout = request('checkout');
 
