@@ -16,7 +16,8 @@ class AuthController extends Controller
             'password' => 'required|min:8|confirmed',
         ]);
 
-        User::create($data); // password otomatis di-hash oleh cast di model
+        // Role tamu di-set eksplisit, jangan bergantung default kolom DB
+        User::create(array_merge($data, ['role' => 'tamu'])); // password otomatis di-hash oleh cast di model
 
         return redirect('/login')->with('success', 'Registrasi berhasil, silakan login.');
     }
